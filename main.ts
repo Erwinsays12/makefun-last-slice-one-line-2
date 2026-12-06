@@ -16,5 +16,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Confession: I hid under the pepperoni on purpose. I saw what happened to the others. I chose the box.";
 
+// The gate requires 1 to 140 characters of UTF-8 text; refuse loudly
+// rather than writing an entry the scorer would reject.
+if (LINE.length < 1 || LINE.length > 140) {
+  throw new Error(`entry is ${LINE.length} characters, outside the 1-140 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
